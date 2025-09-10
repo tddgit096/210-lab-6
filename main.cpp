@@ -24,7 +24,7 @@ void enterArrayData(double* a,int aSize){
         cout<<"Element #"<<i<<":  ";
         getline(cin,input);
         try{                        //data validation w/ catch
-            a[i] = stod(input);     //attempt to convert to double and store
+            *(a+i) = stod(input);     //attempt to convert to double and store
         }catch(invalid_argument){
             cout<<"error converting "<<input<<endl;
             i--;                    //bad input, repeat loop once more
@@ -35,14 +35,14 @@ void enterArrayData(double* a,int aSize){
 void outputArrayData(double* a,int aSize){
     cout<<"Outputting array elements: ";
     for(int i=0;i<aSize;i++){
-        cout<<a[i]<<" ";
+        cout<<*(a+i)<<" ";
     }
     cout<<endl;
 }
 double sumArray(double* a,int aSize){
     double sum=0;
     for(int i=0;i<aSize;i++){
-        sum+=a[i];
+        sum+=*(a+i);
     }
     return sum;
 }

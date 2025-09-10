@@ -10,11 +10,21 @@ double sumArray(double*);       //recieves dynamic double array and calculates b
 const int SIZE = 4;
 
 int main(){
-    //dynamic allocated double array of size 5
-
+    double *arr = new double[SIZE];    //dynamic allocated array of size 5
+    enterArrayData(arr);
+    outputArrayData(arr);
+    cout<<"Sum of Values: "<<sumArray(arr)<<endl;
     return 0;
 }
 
-void enterArrayData(double* a){}
+void enterArrayData(double* a){
+    cout<<"Data entry for the array:\n";
+    string input;
+    for(int i=0;i<SIZE;i++){
+        cout<<"Element #"<<i<<":  ";    //todo: data validation + error msg
+        getline(cin,input);
+        a[i] = stod(input);
+    }
+}
 void outputArrayData(double* a){}
 double sumArray(double* a){}
